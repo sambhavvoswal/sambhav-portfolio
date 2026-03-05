@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+    /* Backgrounds */
+    --bg-base: #080808;
+    --bg-surface: #0F0F0F;
+    --bg-elevated: #161616;
+
+    /* Borders */
+    --border: #222222;
+    --border-bright: #333333;
+
+    /* Text */
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1AA;
+    --text-muted: #52525B;
+
+    /* Accent */
+    --accent: #3B82F6;
+    --accent-glow: rgba(59, 130, 246, 0.15);
+    --accent-warm: #F97316;
+
+    /* Easing curves */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+    /* Z-index scale */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-overlay: 20;
+    --z-dropdown: 30;
+    --z-sticky: 40;
+    --z-fixed: 50;
+    --z-modal: 60;
+    --z-cursor: 9999;
+}
+
+/* ─── Tailwind v4 Theme Extension ───────────────────────────── */
+@theme {
+    --color-bg-base: #080808;
+    --color-bg-surface: #0F0F0F;
+    --color-bg-elevated: #161616;
+    --color-border-dim: #222222;
+    --color-border-bright: #333333;
+    --color-text-primary: #F5F5F7;
+    --color-text-secondary: #A1A1AA;
+    --color-text-muted: #52525B;
+    --color-accent: #3B82F6;
+    --color-accent-warm: #F97316;
+
+    --font-display: "Syne", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: none;
+    /* Replaced by custom cursor */
+}
+
+/* Restore cursor on touch devices */
+@media (pointer: coarse) {
+    body {
+        cursor: auto;
+    }
+}
+
+/* ─── Skip link ──────────────────────────────────────────────── */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    z-index: var(--z-cursor);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.875rem;
+    border-radius: 0 0 0.5rem 0;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-bright);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+    background: var(--accent-glow);
+    color: var(--accent);
+}
+
+/* ─── Focus visible ─────────────────────────────────────────── */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Syne", sans-serif;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+code,
+pre,
+.font-mono {
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* ─── Gradient text utility ─────────────────────────────────── */
+.gradient-text {
+    background: linear-gradient(135deg, var(--accent) 0%, #818cf8 50%, var(--accent-warm) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ─── Dot grid background ────────────────────────────────────── */
+.dot-grid {
+    background-image: radial-gradient(circle, #ffffff0a 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* ─── Glass surface ─────────────────────────────────────────── */
+.glass {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+}
+
+/* ─── Glow effects ───────────────────────────────────────────── */
+.glow-blue {
+    box-shadow: 0 0 30px var(--accent-glow), 0 0 60px var(--accent-glow);
+}
+
+.text-glow {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+/* ─── Ripple animation ───────────────────────────────────────── */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+    animation: ripple 0.6s ease-out forwards;
+}
+
+/* ─── Noise texture overlay ─────────────────────────────────── */
+.noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.03;
+}
+
+/* ─── Line clamp utilities ───────────────────────────────────── */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ─── Page wrapper ───────────────────────────────────────────── */
+.page-wrapper {
+    min-height: 100vh;
+    padding-top: 56px;
+    /* navbar height on mobile */
+}
+
+@media (min-width: 1024px) {
+    .page-wrapper {
+        padding-top: 64px;
+        /* navbar height on desktop */
+    }
+}
+
+/* ─── Scroll progress bar ────────────────────────────────────── */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    z-index: var(--z-cursor);
+    transform-origin: left center;
+    width: 0%;
+    transition: width 0.1s linear;
+}
