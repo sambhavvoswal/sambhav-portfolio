@@ -1,16 +1,28 @@
-# React + Vite
+# sambhav-portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio site: projects, leadership and contact, with scroll-driven motion.
 
-Currently, two official plugins are available:
+<img alt="sambhav-portfolio screenshot" src="https://github.com/user-attachments/assets/f87c531b-6c28-4960-8ff1-f0c22e5d24e0" width="420">
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Live:** https://sambhav-portfolio-xi.vercel.app
 
-## React Compiler
+## What's in it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Pages: Home, About, Projects, a detail page per project (`/projects/:id`), Leadership, Contact, and a 404
+- Smooth scrolling with Lenis and page animations with GSAP
+- A custom cursor and a scroll progress bar
+- Respects reduced-motion settings and adjusts for touch devices
+- All content lives in one file, `src/data/portfolio.data.js`, so updating the site doesn't mean touching components
 
-## Expanding the ESLint configuration
+## Built with
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, Vite, React Router 7, GSAP (`@gsap/react`), Lenis, Tailwind CSS 4 with `clsx` and `tailwind-merge`, Lucide icons.
+
+## Run it locally
+
+```bash
+git clone https://github.com/sambhavvoswal/sambhav-portfolio.git
+cd sambhav-portfolio
+npm install
+npm run dev
+```
