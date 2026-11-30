@@ -8,13 +8,13 @@ export const META = {
     name: "Sambhav Oswal",
     shortName: "SO",
     title: "AI Engineer & Full-Stack Builder",
-    tagline: "AI Engineer at Black Box · Full-stack builder · Speaker, creator & team lead",
+    tagline: "AI Engineering Intern at Black Box · Full-stack builder · Speaker & creator · Former IEEE Student Branch Chair",
     bio: [
         "Computer Science graduate (B.E., 2026) focused on developing full-stack web applications and real-time data-driven systems.",
         "Hands-on experience with React, Node.js, MongoDB and API integrations through academic and personal projects.",
         "Continuously deepening backend architecture and performance optimization skills, while leading the IEEE Student Branch as Chair.",
     ],
-    bioShort: "AI engineer at Black Box's AI Center of Excellence. I build full-stack and LLM-powered products, speak on stage, make content, and led a 450+ volunteer IEEE student branch.",
+    bioShort: "AI engineering intern at Black Box's AI Center of Excellence. I build full-stack and LLM-powered products, speak on stage, make content, and previously chaired a 450+ volunteer IEEE student branch.",
     email: "sambhavoswal23@gmail.com",
     phone: "+91 911 080 1713",
     linkedin: "https://linkedin.com/in/sambhav-oswal",     // ← update with real URL
