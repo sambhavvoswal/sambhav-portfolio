@@ -5,6 +5,7 @@ import gsap from "../../utils/gsap.config";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { ABOUT } from "../../data/portfolio.data";
+import ReplayFigure from "../../components/ui/ReplayFigure";
 
 // Seven slots around the 320px card: corners, mid-sides, bottom centre.
 // No `transform` here — the float animation owns transform.
@@ -210,12 +211,7 @@ export default function AboutPreview() {
                 boxShadow: "0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(59,130,246,0.1)",
               }}
             >
-              <img
-                src="/avatar-placeholder.png"
-                alt="Sambhav Oswal — Abstract developer avatar"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
+              <ReplayFigure />
 
               {/* Overlay shine */}
               <div
