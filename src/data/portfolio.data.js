@@ -7,27 +7,28 @@
 export const META = {
     name: "Sambhav Oswal",
     shortName: "SO",
-    title: "Aspiring Full-Stack (MERN) Developer",
-    tagline: "Final-year CSE student · MERN Stack Developer · IEEE Student Branch Chair",
+    title: "AI Engineer & Full-Stack Builder",
+    tagline: "AI Engineer at Black Box · Full-stack builder · Speaker, creator & team lead",
     bio: [
-        "Final-year Computer Science student focused on developing full-stack web applications and real-time data-driven systems.",
+        "Computer Science graduate (B.E., 2026) focused on developing full-stack web applications and real-time data-driven systems.",
         "Hands-on experience with React, Node.js, MongoDB and API integrations through academic and personal projects.",
         "Continuously deepening backend architecture and performance optimization skills, while leading the IEEE Student Branch as Chair.",
     ],
-    bioShort: "Final-year CSE student building full-stack MERN applications and real-time data-driven systems.",
+    bioShort: "AI engineer at Black Box's AI Center of Excellence. I build full-stack and LLM-powered products, speak on stage, make content, and led a 450+ volunteer IEEE student branch.",
     email: "sambhavoswal23@gmail.com",
     phone: "+91 911 080 1713",
     linkedin: "https://linkedin.com/in/sambhav-oswal",     // ← update with real URL
     github: "https://github.com/sambhavvoswal",            // ← update with real URL
     resumeUrl: "/Sambhav_Oswal_Resume.pdf",               // ← place PDF in /public/
     availableForWork: true,
-    availabilityLabel: "👋 Available for Internships & Collaborations",
+    availabilityLabel: "Open to FDE & AI Engineer roles",
 };
 
 export const ROUTES = [
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
     { path: "/projects", label: "Projects" },
+    { path: "/experiences", label: "Experiences" },
     { path: "/leadership", label: "Leadership" },
     { path: "/contact", label: "Contact" },
 ];
@@ -35,9 +36,9 @@ export const ROUTES = [
 export const HERO = {
     badge: META.availabilityLabel,
     headlineParts: [
-        { text: "Building", gradient: false },
-        { text: "Digital", gradient: true },
-        { text: "Experiences", gradient: false },
+        { text: "Building a life", gradient: false },
+        { text: "worth re-watching", gradient: true },
+        { text: "again and again.", gradient: false },
     ],
     subheading: META.tagline,
     ctas: [
@@ -53,15 +54,16 @@ export const HERO = {
 
 export const ABOUT = {
     sectionLabel: "// ABOUT ME",
-    heading: "Crafting solutions at the intersection of code & creativity",
+    heading: "Building things, and building people",
+    headingParts: { plain: "Building things,", gradient: "and building people" },
     paragraphs: META.bio,
     bioShort: META.bioShort,
     stats: [
-        { value: 3, suffix: "+", label: "Projects Built" },
-        { value: 3, suffix: "yr", label: "IEEE Member" },
-        { value: 1, suffix: "", label: "IEEE Chair Role" },
+        { value: 450, suffix: "+", label: "Volunteers Led" },
+        { value: 10, suffix: "+", label: "Projects Shipped" },
+        { value: 4, suffix: "yr", label: "IEEE Volunteer" },
     ],
-    floatingTags: ["React.js", "Node.js", "MongoDB", "MERN", "Express", "Python", "Firebase"],
+    floatingTags: ["AI", "Full Stack", "Content", "Public Speaking", "Stage", "Team Management", "Volunteering"],
 };
 
 export const SKILLS = {
@@ -110,44 +112,134 @@ export const SKILLS = {
 
 export const PROJECTS = [
     {
-        id: "disaster-management-system",
+        id: "video-editing-team",
         numLabel: "01",
-        title: "Disaster Management System",
-        shortTitle: "DisasterGuard",
+        title: "Video Editing Team",
+        shortTitle: "video-edit-team",
+        type: "AI Agent System",
+        timeline: "Oct 2026 – Present",
+        status: "In Progress",
+        description:
+            "An AI video-editing team made of Claude Skills. Raw footage goes in, a captioned vertical reel comes out, with two checks before anything is posted.",
+        descriptionLong:
+            "A team of specialist editors, each one a Claude Skill, that cuts raw footage, adds graphics, captions and sound, and hands back a finished vertical reel. Every caption and sound effect is pinned to a spoken word, so a re-cut never breaks the timing. Two checks stop a bad edit, and nothing is posted without approval.",
+        techStack: ["Python", "Claude Skills"],
+        links: { github: "https://github.com/sambhavvoswal/video-editing-team", live: null },
+        highlight: "Claude Skills · Word-Timed Captions · Human Approval",
+        featured: true,
+        filterTags: ["AI"],
+    },
+    {
+        id: "attendx",
+        numLabel: "02",
+        title: "AttendX",
+        shortTitle: "AttendX",
+        type: "Full-Stack Web App",
+        timeline: "Apr 2026",
+        status: "Completed",
+        description:
+            "QR attendance for organisations that keep records in Google Sheets. Scan feedback dropped from 1.6–2.5 s to 10–25 ms.",
+        descriptionLong:
+            "AttendX marks attendance by scanning QR codes and writes it back to the organisation's own Google Sheet, so there is no data to migrate. Moving QR decoding, roster lookup and duplicate checks into the browser cut scan feedback from about 1.6–2.5 s to 10–25 ms. Attendance is saved in one batched write at the end of a session instead of a request per scan, tested with bursts of 60+ scans.",
+        techStack: ["React.js", "FastAPI", "Firebase", "Google Sheets API"],
+        links: { github: "https://github.com/sambhavvoswal/AttendX", live: "https://attends.vercel.app" },
+        highlight: "10–25 ms Scans · Batched Writes · Zero Migration",
+        featured: true,
+        filterTags: ["Web App", "API"],
+    },
+    {
+        id: "deskmate",
+        numLabel: "03",
+        title: "DeskMate",
+        shortTitle: "DeskMate",
+        type: "Agentic AI Assistant",
+        timeline: "May 2026",
+        status: "Completed",
+        description:
+            "Agentic IT helpdesk that checks software entitlements, raises access tickets and reports ticket status from plain-language requests.",
+        descriptionLong:
+            "DeskMate is a FastAPI and MongoDB assistant that handles IT helpdesk requests by chaining tool calls over multiple steps. It routes between Gemini (via OpenRouter) and Claude with automatic fallback. A live trace pane shows each tool call, token count and latency, and the app keeps running in a degraded mode when the database is down.",
+        techStack: ["Python", "FastAPI", "MongoDB", "Gemini", "Claude"],
+        links: { github: "https://github.com/sambhavvoswal/Desk_Mate", live: "https://desk-mate-black-box.vercel.app" },
+        highlight: "Tool Calling · Model Fallback · Live Trace",
+        featured: true,
+        filterTags: ["AI", "API"],
+    },
+    {
+        id: "im-prompt",
+        numLabel: "04",
+        title: "im-prompt",
+        shortTitle: "im-prompt",
         type: "MERN Stack Application",
+        timeline: "Mar 2026",
+        status: "Completed",
+        description:
+            "A gallery of AI image prompts with before-and-after previews. Browse, copy and contribute your own.",
+        descriptionLong:
+            "im-prompt is a MERN gallery of generative AI prompts that compares seed images with the final posters through a sliding before-and-after view. Visitors copy prompts in one click and can suggest their own, which admins turn into live posters from a dashboard. The Express API uses JWT authentication and rate limiting.",
+        techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Tailwind CSS"],
+        links: { github: "https://github.com/sambhavvoswal/im-prompt", live: "https://im-prompt.vercel.app" },
+        highlight: "Before/After Previews · Community Prompts · Admin CMS",
+        featured: true,
+        filterTags: ["MERN", "Web App"],
+    },
+    {
+        id: "disaster-management-system",
+        numLabel: "05",
+        title: "Disaster Response Platform",
+        shortTitle: "DisasterGuard",
+        type: "Full-Stack Web App",
         timeline: "Aug 2025 – Dec 2025",
         status: "Completed",
         description:
-            "MERN-based disaster management system integrating FastAPI ML models and Firebase Authentication to deliver real-time multi-hazard data, personalized alerts, and location-specific risk assessment.",
+            "Live disaster data on one map and dashboard, with push alerts for people nearby. My final-year B.E. major project.",
         descriptionLong:
-            "A comprehensive MERN stack platform that uses machine learning models served via FastAPI to assess disaster risk in real-time. Firebase handles authentication and real-time data sync. Users receive personalized, location-based alerts for multiple hazard types including floods, earthquakes, and heatwaves. The system visualizes risk levels through an intuitive dashboard built in React.",
-        techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "FastAPI", "Firebase", "Python"],
-        links: { github: "https://github.com/sambhavoswal", live: null },  // ← update
-        highlight: "ML-Powered · Real-Time Alerts · Location-Based",
+            "A React platform that pulls live feeds from USGS, GDACS, NOAA's National Hurricane Center and OpenWeatherMap onto Leaflet maps and Recharts dashboards. Users get nearby alerts and push notifications through Firebase Cloud Messaging, with sign-up and login handled by an Express server using Firebase Admin. A FastAPI cyclone predictor ships with a trained LSTM model and currently returns sample predictions while the model is wired in.",
+        techStack: ["React.js", "Leaflet", "Firebase", "Express.js", "FastAPI", "Python"],
+        links: { github: "https://github.com/sambhavvoswal/Disaster-Management---Major-Project", live: null },
+        highlight: "Live Hazard Feeds · Push Alerts · Map Dashboard",
         featured: true,
-        filterTags: ["MERN", "API"],
+        filterTags: ["Web App", "API"],
+    },
+    {
+        id: "formgenius-ai",
+        numLabel: "06",
+        title: "FormGenius AI",
+        shortTitle: "FormGenius",
+        type: "Chrome Extension",
+        timeline: "Mar 2026 – Apr 2026",
+        status: "Completed",
+        description:
+            "Chrome extension that drafts answers to long Google Forms with a choice of OpenAI, Gemini or Grok, and shows editable previews before filling.",
+        descriptionLong:
+            "FormGenius AI is a Manifest V3 Chrome extension that detects the questions on a Google Form and drafts answers with field-aware prompts. You choose the model provider: OpenAI, Gemini or Grok. Answers appear as editable previews, so nothing is filled in until you review it.",
+        techStack: ["JavaScript", "Chrome Extension", "OpenAI", "Gemini", "Grok"],
+        links: { github: "https://github.com/sambhavvoswal/formgenius-ai", live: null },
+        highlight: "Manifest V3 · Multi-LLM · Review Before Fill",
+        featured: true,
+        filterTags: ["AI"],
     },
     {
         id: "url-shortener",
-        numLabel: "02",
+        numLabel: "07",
         title: "URL Shortener",
         shortTitle: "SnipURL",
         type: "MERN Stack Application",
         timeline: "Feb 2025 – Present",
         status: "In Progress",
         description:
-            "Full-stack URL shortening app using MongoDB, Express, React, and Node.js with custom short links and a user dashboard for managing and tracking shortened URLs.",
+            "Full-stack URL shortener using MongoDB, Express, React and Node.js. Generates 8-character short links with nanoid, redirects them and counts every click.",
         descriptionLong:
-            "A full-stack MERN application that enables users to create custom short URLs, manage them via a personal dashboard, and track click analytics. The backend REST API handles link creation, redirection, and user authentication. The React frontend provides a clean dashboard experience with real-time statistics.",
+            "A MERN application that turns long URLs into 8-character short links generated with nanoid. The Express API stores each link in MongoDB, redirects visitors to the original URL and increments a click count on every visit. The React front end lets you paste a URL, get the short link and copy it in one click.",
         techStack: ["MongoDB", "Express.js", "React.js", "Node.js"],
-        links: { github: "https://github.com/sambhavoswal", live: null },  // ← update
-        highlight: "Custom Short Links · Analytics Dashboard",
-        featured: true,
+        links: { github: "https://github.com/sambhavvoswal/URL-shortner", live: null },
+        highlight: "Short Links · Click Tracking",
+        featured: false,
         filterTags: ["MERN"],
     },
     {
         id: "air-contamination-monitor",
-        numLabel: "03",
+        numLabel: "08",
         title: "Air Contamination & Heat Wave Monitor",
         shortTitle: "EnviroWatch",
         type: "Web Application",
@@ -158,14 +250,14 @@ export const PROJECTS = [
         descriptionLong:
             "A data-driven web application that integrates with meteorological APIs to pull real-time environmental metrics including AQI, temperature extremes, and particulate matter levels. The tool uses user geolocation to surface relevant local risk data, presented through clear visual indicators and risk score breakdowns.",
         techStack: ["React.js", "Node.js", "Meteorological APIs", "CSS"],
-        links: { github: null, live: null },        // ← update
+        links: { github: "https://github.com/sambhavvoswal/AirPollutionIndicator-main", live: "https://air-pollution-indicator-main-gray.vercel.app" },
         highlight: "Real-Time API Data · Geolocation · Risk Visualization",
-        featured: true,
+        featured: false,
         filterTags: ["Web App", "API"],
     },
 ];
 
-export const PROJECT_FILTERS = ["All", "MERN", "Web App", "API"];
+export const PROJECT_FILTERS = ["All", "AI", "MERN", "Web App", "API"];
 
 export const EDUCATION = [
     {

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sambhav Oswal — Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+@page { size: A4; margin: 10mm 13mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1d2027; font-family: "Source Serif 4", Georgia, serif; font-size: 9.3pt; line-height: 1.26; }
+.doc { max-width: 780px; margin: 0 auto; padding: 0; display: grid; gap: 8px; }
+@media screen { body { padding: 36px 40px; } }
+header { text-align: center; display: grid; gap: 3px; }
+h1 { font-size: 21pt; font-weight: 400; letter-spacing: .05em; margin: 0; }
+.tag { font-family: "IBM Plex Sans", sans-serif; font-size: 9.6pt; font-weight: 600; color: #4b5260; }
+.contact { font-family: "IBM Plex Sans", sans-serif; font-size: 9.4pt; color: #4b5260; }
+.contact a { color: #2456b8; text-decoration: none; }
+section { display: grid; gap: 5px; }
+h2 { font-family: "IBM Plex Sans", sans-serif; font-size: 9.4pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 0; padding-bottom: 3px; border-bottom: 1px solid #c9ced8; }
+.entry { display: grid; gap: 3px; break-inside: avoid; }
+.head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+h3 { margin: 0; font-size: 11pt; font-weight: 700; }
+h3 .sub { font-weight: 400; color: #4b5260; }
+.meta { font-family: "IBM Plex Sans", sans-serif; font-size: 9pt; color: #4b5260; white-space: nowrap; }
+.meta a { color: #2456b8; text-decoration: none; }
+ul { margin: 0; padding-left: 18px; display: grid; gap: 1.5px; }
+b { font-weight: 600; }
+p { margin: 0; }
+</style></head><body>
+<article class="doc">
+<header>
+<h1>SAMBHAV OSWAL</h1>
+<div class="tag">AI Engineer | Forward Deployed Engineering | LLM Apps · FastAPI · Next.js · Azure</div>
+<div class="contact">sambhavoswal23@gmail.com | Bangalore, India</div>
+<div class="contact"><a href="https://linkedin.com/in/sambhav-oswal">linkedin.com/in/sambhav-oswal</a> · <a href="https://github.com/sambhavvoswal">github.com/sambhavvoswal</a> · <a href="https://sambhav-portfolio-xi.vercel.app">sambhav-portfolio-xi.vercel.app</a></div>
+</header>
+
+<section><h2>Summary</h2>
+<p>AI engineer at Black Box’s AI Center of Excellence who works with client stakeholders to map workflows, then builds and deploys the LLM-integrated full-stack software that solves them, on Python, TypeScript and Azure.</p>
+</section>
+
+<section><h2>Experience</h2>
+<div class="entry"><div class="head"><h3>AI Engineer Intern <span class="sub">· Black Box</span></h3><span class="meta">June 2026 – Present</span></div>
+<ul>
+<li><b>Client discovery:</b> Ran weekly requirement syncs with client stakeholders for a field service management platform (Next.js, PostgreSQL, Azure); turned their workflow gaps, demo feedback and edge cases into specs and prioritized changes ahead of UAT</li>
+<li><b>Product build:</b> Replaced a hard-coded survey with schema-driven, admin-configurable templates (conditional logic, room-level modules, cross-template imports), so managers set up technician surveys without code changes</li>
+<li><b>LLM evaluation:</b> Compared GPT, Claude, Mistral and DeepSeek on Azure AI Foundry for output quality, latency and token cost across two documented rounds; recommended the model used in the rollout</li>
+<li><b>Production delivery:</b> Built CI/CD (tests, security scans, Docker, Container Apps, Key Vault, health checks) and took the platform through DEV and QA/UAT to production in a restricted enterprise Azure subscription</li>
+<li><b>Cross-team coordination:</b> Worked with infrastructure, network, database, security and IAM teams on resource requests, network diagrams, DB scripts and environment approvals</li>
+</ul></div>
+<div class="entry"><div class="head"><h3>Full Stack Intern <span class="sub">· VStand4U Technologies</span></h3><span class="meta">Jan. 2026 – May 2026</span></div>
+<ul><li>Built REST APIs, React features and Python services across modules of a MERN product, shipped to production</li></ul></div>
+</section>
+
+<section><h2>Projects</h2>
+<div class="entry"><div class="head"><h3>DeskMate <span class="sub">· Agentic IT Helpdesk Assistant</span></h3><span class="meta"><a href="https://github.com/sambhavvoswal/Desk_Mate">GitHub</a> · May 2026</span></div>
+<ul>
+<li>Built a FastAPI and MongoDB assistant that checks software entitlements, raises access tickets and reports ticket status from plain-language requests, chaining tool calls over multiple steps</li>
+<li>Routed between Gemini (OpenRouter) and Claude with automatic fallback; added a live trace pane of each tool call, token count and latency, a degraded mode when the database is down, and CI/CD to Hugging Face Spaces</li>
+</ul></div>
+<div class="entry"><div class="head"><h3>AttendX <span class="sub">· QR-Based Attendance Automation</span></h3><span class="meta"><a href="https://attends.vercel.app/">Live</a> · <a href="https://github.com/sambhavvoswal/AttendX">GitHub</a> · Apr. 2026</span></div>
+<ul>
+<li>Built a web app that marks attendance by scanning QR codes, checks each scan against the session roster and records the session to Google Sheets</li>
+<li>Cut scan feedback from roughly 1.6–2.5s to 10–25ms by moving QR decoding, roster lookup and duplicate checks into the browser, and replaced per-scan Sheets writes with one batched write at session end (tested with bursts of 60+ scans)</li>
+</ul></div>
+<div class="entry"><div class="head"><h3>FormGenius AI <span class="sub">· Multi-LLM Form Assistant</span></h3><span class="meta"><a href="https://github.com/sambhavvoswal/formgenius-ai">GitHub</a> · Mar. 2026</span></div>
+<ul><li>Built a Chrome extension that parses Google Forms and drafts answers with field-aware prompts and JSON parsing, with a choice of OpenAI, Gemini or Grok; editable previews keep users in the loop</li></ul></div>
+</section>
+
+<section><h2>Skills</h2>
+<ul>
+<li><b>Applied AI:</b> LLM APIs (OpenAI, Gemini, xAI Grok), agentic tool calling, prompt design, structured outputs, model evaluation, token-cost analysis, Azure AI Foundry</li>
+<li><b>Engineering:</b> Python, TypeScript, JavaScript, SQL, FastAPI, Next.js, React, Node.js, Express, REST APIs</li>
+<li><b>Cloud &amp; Data:</b> Azure (Container Apps, Container Registry, Key Vault, Blob Storage, App Service), Docker, GitHub Actions, PostgreSQL, MongoDB, Firebase</li>
+<li><b>Client Delivery:</b> Requirements discovery, workflow mapping, technical specs, stakeholder demos, UAT feedback, cross-team coordination</li>
+</ul>
+</section>
+
+<section><h2>Education</h2>
+<div class="entry"><div class="head"><h3>B.E. Computer Science and Engineering <span class="sub">· Basaveshwar Engineering College, Bagalkot</span></h3><span class="meta">2022 – 2026</span></div></div>
+</section>
+
+<section><h2>Leadership</h2>
+<div class="entry"><div class="head"><h3>Chair <span class="sub">· IEEE Student Branch</span></h3><span class="meta">Dec. 2024 – Dec. 2025</span></div>
+<ul><li>Led a 450+ volunteer student branch, coordinating teams to deliver large-scale technical events</li></ul></div>
+</section>
+</article>
+</body></html>

@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { X, Menu, Github, Linkedin, Mail } from "lucide-react";
 import { ROUTES, META } from "../../data/portfolio.data";
 import gsap from "../../utils/gsap.config";
 import { useTouchDevice } from "../../hooks/useTouchDevice";
+import ResumeModal from "../ui/ResumeModal";
 
 const SOCIAL_ICONS = {
   github: Github,
@@ -20,6 +21,17 @@ export default function Navbar() {
   const logoRef = useRef(null);
   const location = useLocation();
   const isTouch = useTouchDevice();
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const hireBtnRef = useRef(null);
+  const mobileHireRef = useRef(null);
+  const resumeTriggerRef = useRef(null);
+
+  const openResume = (triggerRef) => {
+    resumeTriggerRef.current = triggerRef.current;
+    setIsOpen(false);
+    setResumeOpen(true);
+  };
+  const closeResume = useCallback(() => setResumeOpen(false), []);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -122,7 +134,7 @@ export default function Navbar() {
         {/* Logo */}
         <NavLink
           to="/"
-          className="font-display font-bold text-xl tracking-wide text-[--text-primary] select-none"
+          className="font-display font-bold text-xl tracking-wide text-(--text-primary) select-none"
           aria-label="Sambhav Oswal — Home"
           onClick={scrambleLogo}
         >
@@ -138,11 +150,11 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   [
                     "relative text-sm font-medium tracking-wide transition-colors duration-200",
-                    "after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-[--accent]",
+                    "after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-(--accent)",
                     "after:transition-all after:duration-300",
                     isActive
-                      ? "text-[--accent] after:w-full"
-                      : "text-[--text-secondary] hover:text-[--text-primary] after:w-0 hover:after:w-full",
+                      ? "text-(--accent) after:w-full"
+                      : "text-(--text-secondary) hover:text-(--text-primary) after:w-0 hover:after:w-full",
                   ].join(" ")
                 }
               >
@@ -153,18 +165,23 @@ export default function Navbar() {
         </ul>
 
         {/* Desktop CTA */}
-        <a
-          href={`mailto:${META.email}`}
-          className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-lg border border-[--border-bright] text-sm font-medium text-[--text-secondary] hover:text-[--text-primary] hover:border-[--accent] hover:bg-[--accent-glow] transition-all duration-200"
-          aria-label="Hire Sambhav Oswal"
+        <button
+          ref={hireBtnRef}
+          type="button"
+          onClick={() => openResume(hireBtnRef)}
+          className="hire-cta hidden lg:inline-flex items-center gap-1 rounded-lg border border-(--border-bright) text-sm font-medium text-(--text-secondary) hover:text-(--text-primary) hover:border-(--accent) hover:bg-(--accent-glow) transition-all duration-200"
+          style={{ padding: "8px 16px" }}
+          aria-label="Hire Sambhav Oswal — view resume"
+          aria-haspopup="dialog"
         >
-          Hire Me
-        </a>
+          <span>Hire me</span>
+          <span className="hire-q" aria-hidden="true">?</span>
+        </button>
 
         {/* Mobile Hamburger */}
         <button
           onClick={() => setIsOpen((o) => !o)}
-          className="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--bg-elevated] transition-colors"
+          className="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-elevated) transition-colors"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
@@ -196,11 +213,11 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   [
-                    "block text-4xl font-display font-bold py-3 border-b border-[--border]",
+                    "block text-4xl font-display font-bold py-3 border-b border-(--border)",
                     "transition-colors duration-200",
                     isActive
-                      ? "text-[--accent]"
-                      : "text-[--text-primary] hover:text-[--accent]",
+                      ? "text-(--accent)"
+                      : "text-(--text-primary) hover:text-(--accent)",
                   ].join(" ")
                 }
               >
@@ -209,6 +226,20 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+
+        {/* Mobile Hire me? */}
+        <button
+          ref={mobileHireRef}
+          type="button"
+          onClick={() => openResume(mobileHireRef)}
+          className="hire-cta self-start inline-flex items-center gap-1.5 rounded-xl border border-(--border-bright) text-lg font-display font-bold text-(--text-primary) hover:border-(--accent) transition-colors"
+          style={{ padding: "12px 20px", marginTop: 24 }}
+          aria-label="Hire Sambhav Oswal — view resume"
+          aria-haspopup="dialog"
+        >
+          <span>Hire me</span>
+          <span className="hire-q" aria-hidden="true">?</span>
+        </button>
 
         {/* Bottom social row */}
         <div
@@ -224,7 +255,7 @@ export default function Navbar() {
                 target={icon !== "mail" ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="text-[--text-secondary] hover:text-[--accent] transition-colors"
+                className="text-(--text-secondary) hover:text-(--accent) transition-colors"
               >
                 <Icon size={22} />
               </a>
@@ -232,6 +263,33 @@ export default function Navbar() {
           })}
         </div>
       </div>
+
+      <ResumeModal open={resumeOpen} onClose={closeResume} returnFocusRef={resumeTriggerRef} />
+
+      <style>{`
+        .hire-q {
+          display: inline-block;
+          font-family: "Syne", sans-serif;
+          font-weight: 800;
+          font-size: 1.25em;
+          line-height: 1;
+          background: linear-gradient(135deg, #3B82F6 0%, #a78bfa 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter: drop-shadow(0 0 6px rgba(129,140,248,0.55));
+          animation: hire-q-pulse 2.4s ease-in-out infinite;
+          transform-origin: 50% 70%;
+        }
+        .hire-cta:hover .hire-q { animation-duration: 1.2s; }
+        @keyframes hire-q-pulse {
+          0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 4px rgba(129,140,248,0.35)); }
+          50%      { transform: scale(1.15) rotate(8deg); filter: drop-shadow(0 0 10px rgba(167,139,250,0.75)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hire-q { animation: none; }
+        }
+      `}</style>
     </>
   );
 }

@@ -14,6 +14,7 @@ const Projects   = lazy(() => import("../pages/Projects"));
 const ProjectDetail = lazy(() => import("../pages/ProjectDetail"));
 const Leadership = lazy(() => import("../pages/Leadership"));
 const Contact    = lazy(() => import("../pages/Contact"));
+const Experiences = lazy(() => import("../pages/Experiences"));
 const NotFound   = lazy(() => import("../pages/NotFound"));
 
 function PageLoadingFallback() {
@@ -75,6 +76,7 @@ function InnerRouter() {
               <Route path="/about"         element={<About />} />
               <Route path="/projects"      element={<Projects />} />
               <Route path="/projects/:id"  element={<ProjectDetail />} />
+              <Route path="/experiences"   element={<Experiences />} />
               <Route path="/leadership"    element={<Leadership />} />
               <Route path="/contact"       element={<Contact />} />
               <Route path="*"             element={<NotFound />} />

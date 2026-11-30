@@ -6,6 +6,31 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { ABOUT } from "../../data/portfolio.data";
 
+// Seven slots around the 320px card: corners, mid-sides, bottom centre.
+// No `transform` here — the float animation owns transform.
+const CHIP_POSITIONS = [
+  { top: -18, left: -28 },                                                // AI
+  { top: -18, right: -28 },                                               // Full Stack
+  { top: "calc(50% - 40px)", left: -64 },                                 // Content
+  { top: "calc(50% - 40px)", right: -72 },                                // Public Speaking
+  { bottom: 56, left: -40 },                                              // Stage
+  { bottom: 56, right: -64 },                                             // Team Management
+  { bottom: -18, left: 0, right: 0, margin: "0 auto", width: "fit-content" }, // Volunteering
+];
+
+const CHIP_STYLE = {
+  padding: "5px 12px",
+  borderRadius: 10,
+  background: "var(--bg-elevated)",
+  border: "1px solid var(--border-bright)",
+  fontSize: 11,
+  fontFamily: '"JetBrains Mono", monospace',
+  color: "var(--text-secondary)",
+  whiteSpace: "nowrap",
+  boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+  listStyle: "none",
+};
+
 function StatCounter({ value, suffix, label }) {
   const numRef = useRef(null);
   const containerRef = useRef(null);
@@ -55,7 +80,7 @@ function StatCounter({ value, suffix, label }) {
           {value}{suffix}
         </span>
       </div>
-      <p className="text-xs font-mono text-[--text-muted] mt-1.5 tracking-wide uppercase">{label}</p>
+      <p className="text-xs font-mono text-(--text-muted) tracking-wide uppercase" style={{ marginTop: "0.375rem" }}>{label}</p>
     </div>
   );
 }
@@ -110,19 +135,19 @@ export default function AboutPreview() {
         {/* ── Left: Text content ─────────────────────────── */}
         <div ref={leftRef}>
           {/* Section label */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-6 h-px bg-[--accent]" />
-            <span className="font-mono text-xs text-[--accent] tracking-[0.15em] uppercase">
+          <div className="flex items-center gap-3" style={{ marginBottom: "1.5rem" }}>
+            <div className="w-6 h-px bg-(--accent)" />
+            <span className="font-mono text-xs text-(--accent) tracking-[0.15em] uppercase">
               {ABOUT.sectionLabel}
             </span>
           </div>
 
           <h2
             id="about-preview-heading"
-            className="font-display font-extrabold text-[--text-primary] leading-[1.05] tracking-tight mb-6"
-            style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", letterSpacing: "-0.02em" }}
+            className="font-display font-extrabold text-(--text-primary) leading-[1.05] tracking-tight"
+            style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", letterSpacing: "-0.02em", marginBottom: "1.5rem" }}
           >
-            Crafting solutions at the{" "}
+            {ABOUT.headingParts.plain}{" "}
             <span
               style={{
                 background: "linear-gradient(125deg, #3B82F6 0%, #818cf8 50%, #a78bfa 100%)",
@@ -131,16 +156,16 @@ export default function AboutPreview() {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              intersection of code &amp; creativity
+              {ABOUT.headingParts.gradient}
             </span>
           </h2>
 
-          <p className="text-base text-[--text-secondary] leading-relaxed mb-10 max-w-lg">
+          <p className="text-base text-(--text-secondary) leading-relaxed max-w-lg" style={{ marginBottom: "2.5rem" }}>
             {ABOUT.bioShort}
           </p>
 
           {/* Stats row */}
-          <div className="flex flex-wrap gap-10 sm:gap-12 mb-10">
+          <div className="flex flex-wrap gap-10 sm:gap-12" style={{ marginBottom: "2.5rem" }}>
             {ABOUT.stats.map((s) => (
               <StatCounter key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
             ))}
@@ -149,7 +174,7 @@ export default function AboutPreview() {
           {/* Read more */}
           <Link
             to="/about"
-            className="inline-flex items-center gap-2.5 text-sm font-medium text-[--accent]
+            className="inline-flex items-center gap-2.5 text-sm font-medium text-(--accent)
               hover:gap-4 transition-all duration-300 group"
             aria-label="Read more about Sambhav Oswal"
           >
@@ -161,8 +186,8 @@ export default function AboutPreview() {
           </Link>
         </div>
 
-        {/* ── Right: Avatar visual (desktop) ─────────────── */}
-        <div ref={rightRef} className="hidden lg:flex items-center justify-center">
+        {/* ── Right: Avatar visual ────────────────────────── */}
+        <div ref={rightRef} className="flex flex-col items-center justify-center">
           <div className="relative">
             {/* Outer glow ring */}
             <div
@@ -178,7 +203,7 @@ export default function AboutPreview() {
 
             {/* Avatar card */}
             <div
-              className="relative w-80 h-80 rounded-3xl overflow-hidden"
+              className="relative w-60 h-60 lg:w-80 lg:h-80 rounded-3xl overflow-hidden"
               style={{
                 background: "linear-gradient(135deg, var(--bg-elevated), var(--bg-surface))",
                 border: "1px solid var(--border-bright)",
@@ -201,36 +226,37 @@ export default function AboutPreview() {
               />
             </div>
 
-            {/* Floating skill chips */}
-            {[
-              { text: "React.js", pos: { top: -18, left: -28 },                              delay: 0   },
-              { text: "Node.js",  pos: { top: -18, right: -28 },                             delay: 0.3 },
-              { text: "MongoDB",  pos: { bottom: 60, left: -44 },                            delay: 0.6 },
-              { text: "Express",  pos: { bottom: 60, right: -36 },                           delay: 0.9 },
-              { text: "MERN",     pos: { bottom: -18, left: "50%", transform: "translateX(-50%)" }, delay: 1.2 },
-            ].map(({ text, pos, delay }) => (
-              <span
-                key={text}
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  ...pos,
-                  padding: "5px 12px",
-                  borderRadius: 10,
-                  background: "var(--bg-elevated)",
-                  border: "1px solid var(--border-bright)",
-                  fontSize: 11,
-                  fontFamily: '"JetBrains Mono", monospace',
-                  color: "var(--text-secondary)",
-                  whiteSpace: "nowrap",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-                  animation: `float-chip ${3 + delay * 0.3}s ease-in-out ${delay}s infinite alternate`,
-                }}
-              >
-                {text}
-              </span>
-            ))}
+            {/* Floating interest chips — orbit the card on desktop */}
+            {ABOUT.floatingTags.map((text, i) => {
+              const delay = i * 0.3;
+              return (
+                <span
+                  key={text}
+                  aria-hidden="true"
+                  className="about-chip hidden lg:block"
+                  style={{
+                    position: "absolute",
+                    ...CHIP_POSITIONS[i % CHIP_POSITIONS.length],
+                    ...CHIP_STYLE,
+                    animation: `float-chip ${3 + delay * 0.3}s ease-in-out ${delay}s infinite alternate`,
+                  }}
+                >
+                  {text}
+                </span>
+              );
+            })}
           </div>
+
+          {/* Interest chips — wrapped row below the card on tablet / mobile */}
+          <ul
+            className="lg:hidden flex flex-wrap justify-center gap-2 max-w-sm"
+            style={{ marginTop: "2rem" }}
+            aria-label="Interests"
+          >
+            {ABOUT.floatingTags.map((text) => (
+              <li key={text} style={CHIP_STYLE}>{text}</li>
+            ))}
+          </ul>
         </div>
       </div>
 

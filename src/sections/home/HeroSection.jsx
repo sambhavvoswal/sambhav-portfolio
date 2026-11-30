@@ -147,10 +147,10 @@ export default function HeroSection() {
         className="relative z-10 w-full max-w-7xl mx-auto"
         style={{ padding: "clamp(6rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem) clamp(3rem, 6vw, 5rem)" }}
       >
-        <div className="max-w-3xl">
+        <div className="max-w-5xl">
 
           {/* Availability badge */}
-          <div ref={badgeRef} className="mb-8">
+          <div ref={badgeRef} style={{ marginBottom: "2rem" }}>
             <span
               className="inline-flex items-center gap-2.5 text-xs font-mono font-medium"
               style={{
@@ -178,43 +178,51 @@ export default function HeroSection() {
           {/* Headline */}
           <h1
             ref={h1Ref}
-            className="font-display font-extrabold leading-none mb-8"
-            style={{ letterSpacing: "-0.03em" }}
-            aria-label="Building Digital Experiences"
+            className="font-display font-extrabold leading-none"
+            style={{ letterSpacing: "-0.03em", marginBottom: "2rem" }}
+            aria-label={HERO.headlineParts.map((p) => p.text).join(" ")}
           >
-            <span className="block" style={{ fontSize: "clamp(3.2rem, 9vw, 8rem)", color: "var(--text-primary)" }}>
-              Building
-            </span>
-            <span
-              className="block"
-              style={{
-                fontSize: "clamp(3.2rem, 9vw, 8rem)",
-                background: "linear-gradient(125deg, #3B82F6 0%, #818cf8 40%, #a78bfa 70%, #3B82F6 100%)",
-                backgroundSize: "200% auto",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                animation: "shimmer 4s linear infinite",
-              }}
-            >
-              Digital
-            </span>
-            <span className="block" style={{ fontSize: "clamp(3.2rem, 9vw, 8rem)", color: "var(--text-primary)" }}>
-              Experiences
-            </span>
+            {HERO.headlineParts.map(({ text, gradient }) => (
+              <span
+                key={text}
+                aria-hidden="true"
+                className="block"
+                style={{
+                  fontSize: "clamp(2.1rem, 4.6vw, 4.25rem)",
+                  lineHeight: 1.02,
+                  paddingBottom: "0.06em",
+                  overflowWrap: "normal",
+                  wordBreak: "keep-all",
+                  hyphens: "manual",
+                  ...(gradient
+                    ? {
+                        background: "linear-gradient(125deg, #3B82F6 0%, #818cf8 40%, #a78bfa 70%, #3B82F6 100%)",
+                        backgroundSize: "200% auto",
+                        WebkitBackgroundClip: "text",
+                        backgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        animation: "shimmer 4s linear infinite",
+                      }
+                    : { color: "var(--text-primary)" }),
+                }}
+              >
+                {/* Non-breaking hyphen keeps "re-watching" on one line */}
+                {text.replace("-", "‑")}
+              </span>
+            ))}
           </h1>
 
           {/* Subheading */}
           <p
             ref={subRef}
-            className="text-base sm:text-lg text-[--text-secondary] mb-10 leading-relaxed"
-            style={{ maxWidth: 520 }}
+            className="text-base sm:text-lg text-(--text-secondary) leading-relaxed"
+            style={{ maxWidth: 640, marginBottom: "2.5rem" }}
           >
-            Final-year CSE student · MERN Stack Developer · IEEE&nbsp;Student&nbsp;Branch&nbsp;Chair
+            {HERO.subheading}
           </p>
 
           {/* CTA buttons */}
-          <div ref={btnRef} className="flex flex-wrap gap-4 mb-12">
+          <div ref={btnRef} className="flex flex-wrap gap-4" style={{ marginBottom: "3rem" }}>
             <RippleButton
               to="/projects"
               aria-label="View my projects"
@@ -281,7 +289,7 @@ export default function HeroSection() {
               );
             })}
 
-            <div className="hidden sm:flex items-center gap-3 ml-1">
+            <div className="hidden sm:flex items-center gap-3" style={{ marginLeft: "0.25rem" }}>
               <div style={{ width: 1, height: 20, background: "rgba(255,255,255,0.1)" }} />
               <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>Open to work</span>
             </div>
