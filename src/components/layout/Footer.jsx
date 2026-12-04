@@ -8,14 +8,14 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[--border] bg-[--bg-surface] py-10 px-4 sm:px-6 lg:px-16">
+    <footer className="border-t border-(--border) bg-(--bg-surface) py-10 px-4 sm:px-6 lg:px-16">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
 
           {/* Brand */}
           <div className="text-center md:text-left">
-            <span className="font-display font-bold text-xl text-[--text-primary] tracking-wide">SO</span>
-            <p className="mt-1 text-xs text-[--text-muted] font-mono">
+            <span className="font-display font-bold text-xl text-(--text-primary) tracking-wide">SO</span>
+            <p className="mt-1 text-xs text-(--text-muted) font-mono">
               {FOOTER.text}
             </p>
           </div>
@@ -27,7 +27,7 @@ export default function Footer() {
                 <li key={r.path}>
                   <NavLink
                     to={r.path}
-                    className="text-xs text-[--text-muted] hover:text-[--accent] transition-colors duration-200 font-mono"
+                    className="text-xs text-(--text-muted) hover:text-(--accent) transition-colors duration-200 font-mono"
                   >
                     {r.label}
                   </NavLink>
@@ -47,7 +47,7 @@ export default function Footer() {
                   target={icon !== "mail" ? "_blank" : undefined}
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-[--text-muted] hover:text-[--accent] transition-colors duration-200"
+                  className="text-(--text-muted) hover:text-(--accent) transition-colors duration-200"
                 >
                   <Icon size={18} />
                 </a>
@@ -56,7 +56,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-[--text-muted] font-mono">
+        <p className="mt-6 text-center text-xs text-(--text-muted) font-mono">
           © {year} Sambhav Oswal. All rights reserved.
         </p>
       </div>

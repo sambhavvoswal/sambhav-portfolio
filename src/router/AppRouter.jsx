@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import gsap from "../utils/gsap.config";
 import { killAllScrollTriggers } from "../utils/gsap.config";
 import Navbar from "../components/layout/Navbar";
@@ -16,6 +16,7 @@ const Leadership = lazy(() => import("../pages/Leadership"));
 const Contact    = lazy(() => import("../pages/Contact"));
 const Experiences = lazy(() => import("../pages/Experiences"));
 const NotFound   = lazy(() => import("../pages/NotFound"));
+const QRCraft    = lazy(() => import("../pages/projects/QRCraftPage"));
 
 function PageLoadingFallback() {
   return (
@@ -46,8 +47,16 @@ function PageTransition({ children }) {
   useEffect(() => {
     // Kill stale scroll triggers from previous page
     killAllScrollTriggers();
-    // Reset scroll
+    // Reset scroll (force instant even if CSS enables smooth scrolling)
+    const root = document.documentElement;
+    const prevScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
+    // Verify on next frame and restore behavior
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = prevScrollBehavior;
+    });
     // Animate new page in
     if (el.current) {
       gsap.fromTo(
@@ -79,7 +88,9 @@ function InnerRouter() {
               <Route path="/experiences"   element={<Experiences />} />
               <Route path="/leadership"    element={<Leadership />} />
               <Route path="/contact"       element={<Contact />} />
-              <Route path="*"             element={<NotFound />} />
+              <Route path="/projects/qrcraft" element={<QRCraft />} />
+              <Route path="/project/qrcraft"  element={<Navigate to="/projects/qrcraft" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </PageTransition>

@@ -127,7 +127,7 @@ export default function Navbar() {
           "transition-all duration-300",
           isScrolled || isOpen
             ? "bg-black/80 backdrop-blur-xl border-b border-[#222]"
-            : "bg-transparent lg:bg-transparent bg-black/80 backdrop-blur-xl",
+            : "bg-black/80 backdrop-blur-xl lg:bg-transparent",
         ].join(" ")}
         aria-label="Main navigation"
       >

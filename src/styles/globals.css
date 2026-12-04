@@ -35,6 +35,9 @@
     --z-fixed: 50;
     --z-modal: 60;
     --z-cursor: 9999;
+
+    /* Layout */
+    --nav-h: 56px;
 }
 
 /* ─── Tailwind v4 Theme Extension ───────────────────────────── */
@@ -241,14 +244,12 @@ pre,
 /* ─── Page wrapper ───────────────────────────────────────────── */
 .page-wrapper {
     min-height: 100vh;
-    padding-top: 56px;
-    /* navbar height on mobile */
+    padding-top: var(--nav-h);
 }
 
 @media (min-width: 1024px) {
     .page-wrapper {
-        padding-top: 64px;
-        /* navbar height on desktop */
+        --nav-h: 64px;
     }
 }
 

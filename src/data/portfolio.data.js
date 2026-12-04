@@ -66,6 +66,108 @@ export const ABOUT = {
     floatingTags: ["AI", "Full Stack", "Content", "Public Speaking", "Stage", "Team Management", "Volunteering"],
 };
 
+// Content for the full /about page. Facts mirror resume-source/resume.html.
+export const ABOUT_PAGE = {
+    location: "Bangalore, India",
+    sections: {
+        principles: {
+            label: "// HOW I WORK",
+            title: "Four habits I bring to every build",
+            subtitle: "Pulled from real work, not a poster. Each one is something I did this year.",
+        },
+        journey: {
+            label: "// THE STORY SO FAR",
+            title: "From campus to client work",
+            subtitle: "Four years of building, leading and shipping, one step at a time.",
+        },
+        toolkit: { label: "// TOOLKIT", title: "What I reach for" },
+        cta: { title: "Have a workflow that needs an AI teammate?", button: "Let’s talk" },
+    },
+    now: {
+        label: "Currently",
+        role: "AI Engineering Intern",
+        org: "Black Box · AI Center of Excellence",
+        since: "June 2026 – Present",
+        summary:
+            "I work with client stakeholders to map their workflows, then build and deploy the LLM-integrated full-stack software that solves them.",
+        stack: ["Python", "TypeScript", "Next.js", "PostgreSQL", "Azure"],
+    },
+    stats: [
+        { value: 450, suffix: "+", label: "Volunteers led as IEEE Chair" },
+        { value: 2, suffix: "", label: "Engineering internships" },
+        { value: 4, suffix: "", label: "LLM families evaluated" },
+        { value: 25, suffix: "ms", label: "AttendX scan feedback, down from 2.5 s" },
+    ],
+    principles: [
+        {
+            icon: "compass",
+            title: "Start with the workflow",
+            body: "Weekly syncs with client stakeholders. Gaps, demo feedback and edge cases become specs before they become code.",
+        },
+        {
+            icon: "gauge",
+            title: "Measure, then pick",
+            body: "Compared GPT, Claude, Mistral and DeepSeek on quality, latency and token cost before recommending one for rollout.",
+        },
+        {
+            icon: "rocket",
+            title: "Ship it to production",
+            body: "CI/CD with tests, security scans and Docker, taken through DEV and QA/UAT into a locked-down enterprise Azure subscription.",
+        },
+        {
+            icon: "users",
+            title: "Bring people with you",
+            body: "Chaired a 450+ volunteer IEEE student branch and coordinated teams to run large technical events.",
+        },
+    ],
+    journey: [
+        {
+            year: "2022",
+            title: "Started B.E. in Computer Science",
+            place: "Basaveshwar Engineering College, Bagalkot",
+        },
+        {
+            year: "2023",
+            title: "Joined BEC IEEE, then became its Secretary",
+            place: "Volunteer, web developer and designer for the branch",
+        },
+        {
+            year: "2024",
+            title: "Became Chair of the IEEE Student Branch",
+            place: "450+ volunteers · Dec 2024 – Dec 2025",
+        },
+        {
+            year: "2026",
+            title: "Full Stack Intern at VStand4U Technologies",
+            place: "REST APIs, React features and Python services, shipped to production",
+        },
+        {
+            year: "2026",
+            title: "AI Engineering Intern at Black Box",
+            place: "Client discovery, LLM evaluation and Azure delivery",
+            current: true,
+        },
+    ],
+    toolkit: [
+        {
+            category: "Applied AI",
+            items: ["LLM APIs", "Agentic tool calling", "Prompt design", "Structured outputs", "Model evaluation", "Azure AI Foundry"],
+        },
+        {
+            category: "Engineering",
+            items: ["Python", "TypeScript", "JavaScript", "SQL", "FastAPI", "Next.js", "React", "Node.js", "Express"],
+        },
+        {
+            category: "Cloud & Data",
+            items: ["Azure Container Apps", "Key Vault", "Docker", "GitHub Actions", "PostgreSQL", "MongoDB", "Firebase"],
+        },
+        {
+            category: "Client Delivery",
+            items: ["Requirements discovery", "Workflow mapping", "Technical specs", "Stakeholder demos", "UAT feedback"],
+        },
+    ],
+};
+
 export const SKILLS = {
     sectionLabel: "// SKILLS",
     heading: "My Toolkit",
@@ -264,7 +366,7 @@ export const EDUCATION = [
         degree: "Bachelor of Engineering — Computer Science and Engineering",
         institution: "Basaveshwar Engineering College, Bagalkote",
         duration: "2022 – 2026",
-        status: "Final Year",
+        status: "Graduated 2026",
         courses: [
             "Data Structures and Algorithms",
             "Computer Networks",
@@ -274,46 +376,64 @@ export const EDUCATION = [
     },
 ];
 
+// Source: LinkedIn experience + volunteering sections (checked Dec 2026).
+export const LEADERSHIP_PAGE = {
+    sectionLabel: "// LEADERSHIP",
+    heading: "Leadership & Community",
+    subtext:
+        "Three years of student community work, from volunteering at events to chairing a 450+ volunteer IEEE student branch.",
+    highlight: { value: "450+", label: "Volunteers led as Chair" },
+};
+
 export const LEADERSHIP = [
     {
-        id: "ieee-volunteer",
-        role: "IEEE Volunteer",
-        organization: "IEEE — Global",
-        duration: "Feb 2023 – Present",
-        description:
-            "Engaged in volunteering and networking opportunities with global IEEE members, expanding professional network.",
-        icon: "🌐",
-        side: "right",
-    },
-    {
-        id: "ieee-chair",
-        role: "Chair, IEEE Student Branch",
-        organization: "Basaveshwar Engineering College IEEE SB",
-        duration: "Dec 2024 – Dec 2025",
-        description:
-            "Led and organized regular college-level activities, enhancing leadership and professional skills across the student technical community.",
+        id: "bec-ieee",
+        organization: "BEC IEEE Student Branch",
+        detail: "Basaveshwar Engineering College, Bagalkot · STB35261",
         icon: "🏛️",
-        side: "left",
+        duration: "Feb 2023 – Jun 2026",
+        featured: true,
+        summary:
+            "Joined as a volunteer, built the branch website and designs, served as Secretary, then led the branch as Chair.",
+        roles: [
+            {
+                role: "Chair",
+                duration: "Dec 2024 – Dec 2025",
+                note: "Led a 450+ volunteer student branch, coordinating teams to deliver large-scale technical events.",
+            },
+            { role: "Secretary", duration: "Dec 2023 – Dec 2024", note: "Team leadership and branch administration." },
+            { role: "Web Developer", duration: "Jun 2023 – Dec 2025", note: "Built and maintained the branch website with React and HTML." },
+            { role: "Graphic Designer", duration: "Aug 2023 – Nov 2025", note: "Branch designs in Canva." },
+            { role: "Volunteer", duration: "Feb 2023 – Jun 2026", note: "Volunteer engagement at branch events." },
+        ],
     },
     {
-        id: "design-web",
-        role: "Design & Web Team Member",
-        organization: "IEEE Student Branch — becieee.org",
-        duration: "Feb 2023 – Dec 2025",
-        description:
-            "Contribute to creative designs using Canva and assist in web development for the BECIEEE website.",
-        icon: "🎨",
-        side: "right",
+        id: "ieee-bangalore",
+        organization: "IEEE Bangalore Section",
+        icon: "🌐",
+        duration: "Jan 2025 – Jan 2026",
+        roles: [{ role: "Student Activities Committee Member", duration: "Jan 2025 – Jan 2026" }],
     },
     {
-        id: "SAC-member",
-        role: "Member, Student Activities Committee",
-        organization: "Basaveshwar Engineering College",
-        duration: "Jan 2023 – Dec 2025",
-        description:
-            "Worked across different teams on various programs and initiatives, fostering cross-functional collaboration.",
+        id: "ieee-nkss",
+        organization: "IEEE NKSS",
         icon: "🤝",
-        side: "left",
+        duration: "Mar 2024 – Jan 2026",
+        roles: [{ role: "Student Activities Committee Member", duration: "Mar 2024 – Jan 2026" }],
+    },
+    {
+        id: "bec-focus",
+        organization: "BEC FOCUS",
+        icon: "🎯",
+        duration: "Nov 2024 – Nov 2025",
+        roles: [{ role: "Event Secretary", duration: "Nov 2024 – Nov 2025" }],
+    },
+    {
+        id: "ieee-member",
+        organization: "IEEE",
+        icon: "⚡",
+        duration: "Feb 2023 – Present",
+        roles: [{ role: "Student Member", duration: "Feb 2023 – Present" }],
     },
 ];
 
